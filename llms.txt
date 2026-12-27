@@ -1,0 +1,32 @@
+# Botwright
+
+> Botwright researches, builds, deploys and hands over custom AI agents that run marketing work inside Claude and ChatGPT, connected to a company's tools over MCP (the Model Context Protocol). Builds start at $5,000 at a fixed price agreed after research, and go live in under 3 months, with deployment included. Botwright is a brand of Growstack AI. Contact: agents@botwright.ai.
+
+## What Botwright does
+- Builds AI agents for marketing jobs: finding buyers, investor lists, cold email, LinkedIn outreach, phone calls, social and ads, research and content, and running every channel in one loop.
+- Agents run inside the client's Claude or ChatGPT over MCP, or on a schedule, in the client's own cloud and accounts.
+- Every agent gets memory, model fallbacks, a cost meter with spend caps, approval steps and a log of every action.
+- Method: research (weeks 1-2), blueprint and fixed quote (end of week 2), build with weekly demos (weeks 3-8), testing (weeks 7-10), deployment (weeks 9-11), handover with code, runbook and training (by week 12).
+- Clients pay model, data and tool providers directly; Botwright does not mark those costs up.
+
+## Live products the agents are built from
+- b2bdata.tech: B2B contact search in plain English; 451.7M+ professionals, 72.8M+ work emails, 48.5M+ phones; works in Claude over MCP.
+- investorsdata.tech: investor contacts for founders; 400,000+ investors at 57,000+ firms; works in Claude, ChatGPT and turgo over MCP.
+- VoiceCab: AI phone calls, outbound lists and inbound answering, in English, Hindi and Telugu.
+- Coldemails: cold email from your own mailboxes with warm-up, pacing and reply detection.
+- OutreachLin: LinkedIn invitations and follow-ups, with a Claude connector that asks before sending.
+- GTM Clutch: 72 go-to-market skills inside Claude, ChatGPT and Cursor.
+- turgo: an autonomous marketer that finds buying intent, reaches out, follows up and books meetings with human approval.
+- LLM Router X: one API for 102+ models from 20+ providers, with sibling-model fallback.
+- Memoryz: a shared memory layer for AI apps.
+- Pipey: one API for customers' social, ads and email accounts across 12 platforms.
+- Growstack credit wallet and Growstack ID: one login and one metered wallet across apps.
+
+## Pages
+- [Home](https://botwright.onrender.com/): the offer, the robot workshop, the agent designer and FAQs
+- [Agents we've built](https://botwright.onrender.com/agents.html): eleven live builds, what was hard, and six lessons with sources
+- [How we build](https://botwright.onrender.com/how-we-build.html): the six-stage method, deployment and safety
+- [Pricing](https://botwright.onrender.com/pricing.html): from $5,000, what is included, what changes the price
+- [Compare](https://botwright.onrender.com/compare.html): Botwright vs DIY agent builders, platform agents, AI SDR subscriptions, agencies and in-house builds
+- [Terms and conditions](https://botwright.onrender.com/terms.html): governed by the laws of India, courts at Hyderabad
+- [Privacy policy](https://botwright.onrender.com/privacy.html): no cookies or tracking; rights under India's DPDP Act 2023

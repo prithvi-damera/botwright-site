@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agents and parts we&#x27;ve built | Botwright</title>
+<meta name="description" content="Eleven live builds: b2bdata.tech, investorsdata.tech, VoiceCab, Coldemails, OutreachLin, GTM Clutch, turgo, LLM Router X, Memoryz, Pipey and the Growstack credit wallet. What each does and what was hard.">
+<link rel="canonical" href="https://botwright.onrender.com/agents.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Botwright">
+<meta property="og:title" content="Agents and parts we&#x27;ve built | Botwright">
+<meta property="og:description" content="Eleven live builds: b2bdata.tech, investorsdata.tech, VoiceCab, Coldemails, OutreachLin, GTM Clutch, turgo, LLM Router X, Memoryz, Pipey and the Growstack credit wallet. What each does and what was hard.">
+<meta property="og:url" content="https://botwright.onrender.com/agents.html">
+<meta property="og:image" content="https://botwright.onrender.com/img/og-agents.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eleven builds behind Botwright, shown as robot parts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agents and parts we&#x27;ve built | Botwright">
+<meta name="twitter:description" content="Eleven live builds: b2bdata.tech, investorsdata.tech, VoiceCab, Coldemails, OutreachLin, GTM Clutch, turgo, LLM Router X, Memoryz, Pipey and the Growstack credit wallet. What each does and what was hard.">
+<meta name="twitter:image" content="https://botwright.onrender.com/img/og-agents.jpg">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=0a571e01">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://botwright.onrender.com/#org","name":"Botwright","url":"https://botwright.onrender.com/","email":"agents@botwright.ai","logo":"https://botwright.onrender.com/img/apple-touch-icon.png","description":"Botwright researches, builds, deploys and hands over custom AI agents that work inside Claude and ChatGPT over MCP.","parentOrganization":{"@type":"Organization","name":"Growstack AI","url":"https://growstack.ai"},"knowsAbout":["AI agents","Model Context Protocol","Claude","ChatGPT apps","marketing automation","cold email deliverability","AI voice calling"]},{"@type":"WebPage","@id":"https://botwright.onrender.com/agents.html#page","url":"https://botwright.onrender.com/agents.html","name":"Agents and parts we've built | Botwright","description":"Eleven live builds: b2bdata.tech, investorsdata.tech, VoiceCab, Coldemails, OutreachLin, GTM Clutch, turgo, LLM Router X, Memoryz, Pipey and the Growstack credit wallet. What each does and what was hard.","isPartOf":{"@type":"WebSite","@id":"https://botwright.onrender.com/#site","name":"Botwright","url":"https://botwright.onrender.com/","publisher":{"@id":"https://botwright.onrender.com/#org"}},"dateModified":"2026-12-27","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://botwright.onrender.com/"},{"@type":"ListItem","position":2,"name":"Agents we've built","item":"https://botwright.onrender.com/agents.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="bw-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18395F"/><stop offset="1" stop-color="#0D2240"/></linearGradient>
+<linearGradient id="bw-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ED6A0" stop-opacity="0"/><stop offset=".5" stop-color="#5ED6A0" stop-opacity=".55"/><stop offset="1" stop-color="#5ED6A0" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Botwright home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="11" width="30" height="24" rx="7" fill="#0F2340" stroke="#8FD3FF" stroke-width="2"/><rect x="9" y="16" width="22" height="10" rx="5" fill="#030C1A"/><circle cx="15" cy="21" r="2.6" fill="#8FD3FF"/><circle cx="25" cy="21" r="2.6" fill="#8FD3FF"/><path d="M15 30.5h10" stroke="#5ED6A0" stroke-width="2" stroke-linecap="round"/><path d="M20 11V6" stroke="#8FD3FF" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="4.6" r="2.8" fill="#FF6B1A"/></svg><b>Botwright</b></a>
+<nav class="nav" aria-label="Main"><a href="agents.html" aria-current="page">Agents we've built</a><a href="how-we-build.html">How we build</a><a href="pricing.html">Pricing</a><a href="compare.html">Compare</a></nav>
+<a class="btn sm" href="#contact">Start a build</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open the menu"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></header>
+<nav class="mnav" id="mnav" hidden aria-label="Main"><a href="index.html">Home</a><a href="agents.html" aria-current="page">Agents we've built</a><a href="how-we-build.html">How we build</a><a href="pricing.html">Pricing</a><a href="compare.html">Compare</a><a class="btn" href="#contact">Start a build</a></nav>
+<main id="main">
+<section class="phero" aria-labelledby="ph-h">
+<div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Agents we've built</span></nav>
+<div class="phero-g">
+<div>
+<p class="eyebrow">The proof</p>
+<h1 id="ph-h">Eleven builds. Each one taught us something.</h1>
+<p class="lead">Before we offered to build your agent, we built our own. These are live products, not mock-ups. Each card says what it does, where it runs, what was hard about it, and what it brings to the agent we build for you.</p>
+</div>
+<div class="kpis">
+<div class="kpi ch" data-r><b data-count="11">11</b><span>Live builds</span></div>
+<div class="kpi ch" data-r style="--d:.05s"><b data-count="7">7</b><span>Complete agents</span></div>
+<div class="kpi ch" data-r style="--d:.1s"><b data-count="4">4</b><span>Core parts inside them</span></div>
+<div class="kpi ch" data-r style="--d:.15s"><b data-count="3">3</b><span>AI apps our builds run in</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec tight" aria-labelledby="builds-h" style="padding-top:8px">
+<div class="wrap">
+<h2 id="builds-h" class="sr">The builds</h2>
+<div class="flt" role="group" aria-label="Filter the builds">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="agent" aria-pressed="false">Agents</button>
+<button type="button" data-f="part" aria-pressed="false">Parts</button>
+<button type="button" data-f="claude" aria-pressed="false">Works in Claude</button>
+<button type="button" data-f="chatgpt" aria-pressed="false">Works in ChatGPT</button>
+<span class="src" id="flt-n" aria-live="polite" style="align-self:center;margin-left:6px">11 builds</span>
+</div>
+<div class="units">
+
+<article class="unit ch screws" id="b2bdata" data-tags="agent claude" data-r>
+<div class="unit-top"><span class="id">BW-01</span><span class="type">Agent</span></div>
+<h3>b2bdata.tech</h3>
+<p class="q">“Find the people you want to sell to.”</p>
+<p>A B2B contact database you can search in plain English. Describe the people you want; get their role, company, work email and phone, ready for outreach.</p>
+<div class="runs"><span>Web app</span><span class="on">Claude, over MCP</span><span>API key</span></div>
+<h4>The hard part</h4>
+<ul><li>Turning loose descriptions, like “heads of sales at Series B fintechs in London”, into exact filters across hundreds of millions of profiles.</li><li>An MCP server with API keys, so Claude can search, count and build lists without anyone opening the app.</li><li>Searching is free; credits pay for the contact details you actually take.</li></ul>
+<div class="nums"><div><b>451.7M+</b><span>professionals</span></div><div><b>72.8M+</b><span>work emails</span></div><div><b>48.5M+</b><span>mobile and direct phones</span></div></div>
+<p class="gives"><b>In your agent:</b> the eyes for prospecting. It finds buyers by itself, inside the chat.</p>
+<div class="foot"><span class="src">Figures from b2bdata.tech, 27 December 2026</span><a class="lnk" href="https://b2bdata.tech/" rel="noopener" target="_blank">Visit b2bdata.tech</a></div>
+</article>
+
+<article class="unit ch screws" id="investorsdata" data-tags="agent claude chatgpt" data-r>
+<div class="unit-top"><span class="id">BW-02</span><span class="type">Agent</span></div>
+<h3>investorsdata.tech</h3>
+<p class="q">“Your round is on a clock.”</p>
+<p>Investor contacts for founders who are raising: the named partner at each fund, by stage, sector and city, with stored emails or phones for outreach.</p>
+<div class="runs"><span>Web app</span><span class="on">Claude</span><span class="on">ChatGPT</span><span class="on">turgo</span></div>
+<h4>The hard part</h4>
+<ul><li>One data service, three hosts: the same MCP server answers in Claude, ChatGPT and turgo.</li><li>Plain-English questions, like “seed-stage fintech partners in London”, turned into precise searches.</li><li>Named partners, not just fund names, so outreach reaches a person who can say yes.</li></ul>
+<div class="nums"><div><b>400,000+</b><span>investors</span></div><div><b>1.5M+</b><span>contacts</span></div><div><b>57,000+</b><span>investment firms</span></div></div>
+<p class="gives"><b>In your agent:</b> fundraising eyes. The right investor list, built in a conversation.</p>
+<div class="foot"><span class="src">Figures from investorsdata.tech, 27 December 2026</span><a class="lnk" href="https://investorsdata.tech/" rel="noopener" target="_blank">Visit investorsdata.tech</a></div>
+</article>
+
+<article class="unit ch screws" id="voicecab" data-tags="agent claude chatgpt" data-r>
+<div class="unit-top"><span class="id">BW-03</span><span class="type">Agent</span></div>
+<h3>VoiceCab</h3>
+<p class="q">“AI calls, as easy as booking a cab.”</p>
+<p>An AI voice agent that calls one number or a whole list, answers inbound calls on your numbers, and returns a transcript and summary of every call.</p>
+<div class="runs"><span>Web app</span><span class="on">Claude</span><span class="on">ChatGPT</span><span>Your phone numbers</span></div>
+<h4>The hard part</h4>
+<ul><li>Speed. A pause of more than a second sounds robotic; in VoiceCab's example call, replies start in about 1.0 to 1.2 seconds.</li><li>Three languages in one agent: English, Hindi and Telugu.</li><li>Consent. The US regulator ruled in February 2024 that AI voices count as “artificial” under the TCPA, so calls need prior consent. Our agents only call people who agreed.</li></ul>
+<div class="nums"><div><b>3</b><span>languages</span></div><div><b>1.0–1.2 s</b><span>reply start, example call</span></div><div><b>5</b><span>calls at once on Starter</span></div></div>
+<p class="gives"><b>In your agent:</b> a voice. It calls leads who asked for a call, qualifies them and books the meeting.</p>
+<div class="foot"><span class="src">voicecab.tech · <a href="https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal" rel="noopener" target="_blank">FCC ruling</a></span><a class="lnk" href="https://voicecab.tech/" rel="noopener" target="_blank">Visit VoiceCab</a></div>
+</article>
+
+<article class="unit ch screws" id="coldemails" data-tags="agent" data-r>
+<div class="unit-top"><span class="id">BW-04</span><span class="type">Agent</span></div>
+<h3>Coldemails</h3>
+<p class="q">“Outreach that sends like a person does.”</p>
+<p>Cold email from your own mailboxes: paced campaigns with follow-ups, warm-up, deliverability checks, and replies detected automatically.</p>
+<div class="runs"><span>Web app</span><span>Gmail and Workspace</span><span>Microsoft 365</span><span>SMTP and IMAP</span></div>
+<h4>The hard part</h4>
+<ul><li>Sending like a person: random 4 to 12 minute gaps, inside sending hours in each lead's own time zone.</li><li>Warm-up that starts at 5 emails a day and adds one a day, up to the ceiling you set.</li><li>Knowing when to stop: replies and bounces are read over IMAP, follow-ups stop, and a mailbox pauses itself on login errors, provider limits or too many bounces.</li></ul>
+<div class="nums"><div><b>5 a day</b><span>warm-up start</span></div><div><b>4–12 min</b><span>between sends</span></div><div><b>0.3%</b><span>Gmail's spam-complaint limit for bulk senders</span></div></div>
+<p class="gives"><b>In your agent:</b> an email hand that protects your domain while it sends.</p>
+<div class="foot"><span class="src">Coldemails · <a href="https://support.google.com/a/answer/81126" rel="noopener" target="_blank">Gmail sender guidelines</a></span><a class="lnk" href="https://eo-frontend.onrender.com/" rel="noopener" target="_blank">Visit Coldemails</a></div>
+</article>
+
+<article class="unit ch screws" id="outreachlin" data-tags="agent claude" data-r>
+<div class="unit-top"><span class="id">BW-05</span><span class="type">Agent</span></div>
+<h3>OutreachLin</h3>
+<p class="q">“Turn cold profiles into conversations.”</p>
+<p>Finds people on LinkedIn, sends personal invitations and follows up on time. Follow-ups stop when someone replies. OutreachLin is not affiliated with LinkedIn.</p>
+<div class="runs"><span>Web app</span><span class="on">Claude connector</span></div>
+<h4>The hard part</h4>
+<ul><li>A Claude connector that searches people, builds campaigns and reads the inbox, and asks before it sends anything.</li><li>Pacing: invitations and messages go out on your schedule, never in bursts.</li><li>Write the messages once; each one still reads as personal.</li></ul>
+<div class="nums"><div><b>Asks first</b><span>before any send from Claude</span></div><div><b>Up to 16</b><span>accounts on standard plans</span></div></div>
+<p class="gives"><b>In your agent:</b> a LinkedIn hand that keeps you in control.</p>
+<div class="foot"><span class="src">From outreachlin.com, 27 December 2026</span><a class="lnk" href="https://outreachlin.com/" rel="noopener" target="_blank">Visit OutreachLin</a></div>
+</article>
+
+<article class="unit ch screws" id="gtmclutch" data-tags="agent claude chatgpt" data-r>
+<div class="unit-top"><span class="id">BW-06</span><span class="type">Agent</span></div>
+<h3>GTM Clutch</h3>
+<p class="q">“The GTM toolkit inside Claude, ChatGPT and Cursor.”</p>
+<p>Go-to-market skills you call from your AI assistant: company research, ideal-customer profiles, cold email drafts, battle cards, ad copy, SEO keywords, social audits and more, plus multi-step workflows.</p>
+<div class="runs"><span class="on">Claude</span><span class="on">ChatGPT</span><span>Cursor</span></div>
+<h4>The hard part</h4>
+<ul><li>No made-up facts: every skill runs fixed code (scrapers, search APIs, file tools, connected services) and never calls an AI model itself. The assistant reasons over real, sourced data.</li><li>Long jobs don't time out: a skill reports that it's running and the assistant collects the result later.</li><li>Workflows pause for a person to approve, then carry on.</li></ul>
+<div class="nums"><div><b>72</b><span>skills</span></div><div><b>3</b><span>AI apps it works in</span></div></div>
+<p class="gives"><b>In your agent:</b> a tool belt. Research and content jobs, done with sources.</p>
+<div class="foot"><span class="src">From gtmclutch.com</span><a class="lnk" href="https://gtmclutch.com/" rel="noopener" target="_blank">Visit GTM Clutch</a></div>
+</article>
+
+<article class="unit ch screws" id="turgo" data-tags="agent" data-r>
+<div class="unit-top"><span class="id">BW-07</span><span class="type">Agent</span></div>
+<h3>turgo</h3>
+<p class="q">“Your next customer shouldn't depend on luck.”</p>
+<p>An autonomous marketer. It finds companies showing buying intent, reaches them, follows up and books meetings. You approve messages before they go out.</p>
+<div class="runs"><span>Web app</span><span>LinkedIn</span><span>Email</span><span>Paid ads</span><span>WhatsApp</span><span>Voice</span><span>Content</span></div>
+<h4>The hard part</h4>
+<ul><li>Making many tools act as one: data, email, LinkedIn, calls, ads and content in a single loop.</li><li>Approval steps in front of every send, so autonomy never means surprises.</li><li>Built on our own parts: Memoryz for memory, LLM Router X for models, the credit wallet for billing.</li></ul>
+<div class="nums"><div><b>108</b><span>qualified opportunities in 90 days (Tiggo)</span></div><div><b>2.58%</b><span>reply rate (Tiggo)</span></div><div><b>100+</b><span>sign-ups in three months (Bubbl)</span></div></div>
+<p class="gives"><b>In your agent:</b> an autopilot for the whole loop, with you holding the approvals.</p>
+<div class="foot"><span class="src">Results as published on turgo.ai</span><a class="lnk" href="https://turgo.ai/" rel="noopener" target="_blank">Visit turgo</a></div>
+</article>
+
+<article class="unit ch screws" id="llmrouterx" data-tags="part claude" data-r>
+<div class="unit-top"><span class="id">BW-08</span><span class="type part">Part</span></div>
+<h3>LLM Router X</h3>
+<p class="q">“Every request. One smart router.”</p>
+<p>One API for text, image, video, voice and embedding models. Change one string to switch models, or send “auto” and let it choose.</p>
+<div class="runs"><span>API</span><span class="on">MCP: Claude</span><span>OpenAI Agents</span><span>n8n</span></div>
+<h4>The hard part</h4>
+<ul><li>Failing well: when a provider errors or rate-limits, the request is retried on a sibling model.</li><li>Circuit breakers take unhealthy providers out of rotation before anyone notices.</li><li>Per-key rate limits keep spend predictable.</li></ul>
+<div class="nums"><div><b>20+</b><span>providers</span></div><div><b>102+</b><span>models</span></div><div><b>4</b><span>MCP tools</span></div></div>
+<p class="gives"><b>In your agent:</b> a nervous system. Each step goes to the right model and survives outages.</p>
+<div class="foot"><span class="src">From llmrouterx.tech, 27 December 2026</span><a class="lnk" href="https://llmrouterx.tech/" rel="noopener" target="_blank">Visit LLM Router X</a></div>
+</article>
+
+<article class="unit ch screws" id="memoryz" data-tags="part" data-r>
+<div class="unit-top"><span class="id">BW-09</span><span class="type part">Part</span></div>
+<h3>Memoryz</h3>
+<p class="q">“Your AI forgets. Memoryz remembers.”</p>
+<p>A shared memory layer that gives apps continuity: user, conversation, organisation, preference and work memory. turgo is built on it.</p>
+<div class="runs"><span>API</span><span>Inside turgo</span></div>
+<h4>The hard part</h4>
+<ul><li>Deciding what to remember and what to forget, per person and per organisation.</li><li>One memory shared across apps, so the agent knows what happened in email when it's on a call.</li><li>The reason it matters: MIT's 2025 study found most AI tools “do not retain feedback, adapt to context, or improve over time”.</li></ul>
+<div class="nums"><div><b>5</b><span>kinds of memory</span></div><div><b>1</b><span>memory across every app</span></div></div>
+<p class="gives"><b>In your agent:</b> a memory core. It learns your accounts instead of starting over.</p>
+<div class="foot"><span class="src">memoryz.app · <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" rel="noopener" target="_blank">MIT NANDA via Fortune</a></span><a class="lnk" href="https://memoryz.app/" rel="noopener" target="_blank">Visit Memoryz</a></div>
+</article>
+
+<article class="unit ch screws" id="pipey" data-tags="part" data-r>
+<div class="unit-top"><span class="id">BW-10</span><span class="type part">Part</span></div>
+<h3>Pipey</h3>
+<p class="q">“One API for your customers' social, ads and email accounts.”</p>
+<p>Handles sign-in, encrypted tokens, platform rules and retries, so software can publish, read inboxes, query ads and read analytics on behalf of its users.</p>
+<div class="runs"><span>API</span><span>SDK</span><span>Webhooks</span></div>
+<h4>The hard part</h4>
+<ul><li>Twelve platforms, twelve sets of rules, one interface: Facebook, Instagram, Threads, X, YouTube, Bluesky, Slack, Discord, Meta Ads, Google Ads, Gmail and Google Search Console.</li><li>Tokens kept encrypted and refreshed; retries when a platform hiccups.</li></ul>
+<div class="nums"><div><b>12</b><span>live platforms</span></div><div><b>3</b><span>coming: LinkedIn, Outlook, TikTok</span></div><div><b>$1</b><span>per account a month, after 3 free</span></div></div>
+<p class="gives"><b>In your agent:</b> wrist sockets. It plugs into the accounts it needs.</p>
+<div class="foot"><span class="src">From pipey.tech, 27 December 2026</span><a class="lnk" href="https://pipey.tech/" rel="noopener" target="_blank">Visit Pipey</a></div>
+</article>
+
+<article class="unit ch screws" id="credits" data-tags="part" data-r>
+<div class="unit-top"><span class="id">BW-11</span><span class="type part">Part</span></div>
+<h3>Credit wallet and Growstack ID</h3>
+<p class="q">“One sign-in. One wallet.”</p>
+<p>The identity and billing layer under every Growstack app: one login, and one credit wallet that every app draws from.</p>
+<div class="runs"><span>Every Growstack app</span></div>
+<h4>The hard part</h4>
+<ul><li>Pricing before running: every paid step is priced and held before it runs, charged when it finishes and given back if it fails.</li><li>One wallet across apps, so a single agent can use data, email and calls without separate bills.</li><li>The reason it matters: Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, with escalating costs among the main reasons.</li></ul>
+<div class="nums"><div><b>1</b><span>login</span></div><div><b>1</b><span>wallet for every app</span></div></div>
+<p class="gives"><b>In your agent:</b> a power cell. Spend is metered, capped and explained.</p>
+<div class="foot"><span class="src"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener" target="_blank">Gartner, June 2025</a></span><a class="lnk" href="https://growstack.ai/" rel="noopener" target="_blank">Visit Growstack</a></div>
+</article>
+
+</div>
+</div>
+</section>
+
+<div class="dimline" aria-hidden="true">Lessons</div>
+
+<section class="sec band" aria-labelledby="les-h">
+<div class="wrap">
+<div class="sec-h">
+<p class="secno"><span>02</span> What building them taught us</p>
+<h2 id="les-h">Six ways agents break, and the part we built for each.</h2>
+<p class="lead">This is the research behind every agent we build. It's why your blueprint includes limits, memory, fallbacks and consent checks before a single message goes out.</p>
+</div>
+<div class="lessons">
+<article class="lesson ch" data-r><span class="n">01 · COST</span><h3>Cost kills more agents than code.</h3><p>Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, because of escalating costs, unclear business value or weak risk controls.</p><p class="fix"><b>Our fix:</b> a cost meter, spend caps and a written success measure in every blueprint.</p></article>
+<article class="lesson ch" data-r style="--d:.05s"><span class="n">02 · MEMORY</span><h3>An agent that forgets is a demo.</h3><p>MIT's 2025 study of enterprise AI found that most tools don't retain feedback, adapt to context or improve over time, and that this is why most pilots stall.</p><p class="fix"><b>Our fix:</b> memory built in from day one, shared across every channel.</p></article>
+<article class="lesson ch" data-r style="--d:.1s"><span class="n">03 · OUTAGES</span><h3>Models go down. Agents shouldn't.</h3><p>Every model provider has errors, rate limits and slow days. A single-model agent stops when its provider does.</p><p class="fix"><b>Our fix:</b> every step can fall back to a sibling model, with circuit breakers.</p></article>
+<article class="lesson ch" data-r><span class="n">04 · INBOXES</span><h3>Inboxes have rules.</h3><p>Gmail and Yahoo since 2024, and Microsoft since May 2025, require bulk senders to authenticate their domains and keep spam complaints low. Break the rules and mail goes to spam.</p><p class="fix"><b>Our fix:</b> warm-up, pacing, authentication checks and mailboxes that pause themselves.</p></article>
+<article class="lesson ch" data-r style="--d:.05s"><span class="n">05 · CONSENT</span><h3>Calls need consent.</h3><p>In February 2024 the US Federal Communications Commission ruled that AI-generated voices are “artificial” under the TCPA, so automated calls need prior consent.</p><p class="fix"><b>Our fix:</b> consent checks before any outbound call, and opt-outs honoured at once.</p></article>
+<article class="lesson ch" data-r style="--d:.1s"><span class="n">06 · SECURITY</span><h3>Tools are an attack surface.</h3><p>OWASP lists tool poisoning and prompt injection as MCP risks. A 2026 security review found that roughly half of nearly 7,000 internet-exposed MCP servers had no authentication.</p><p class="fix"><b>Our fix:</b> OAuth sign-in, least-privilege tools, and tool output treated as data, never as instructions.</p></article>
+</div>
+<p class="src" style="margin-top:22px">Sources: <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener" target="_blank">Gartner</a> · <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" rel="noopener" target="_blank">MIT NANDA via Fortune</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener" target="_blank">Gmail sender guidelines</a> · <a href="https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal" rel="noopener" target="_blank">FCC</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html" rel="noopener" target="_blank">OWASP</a> · <a href="https://labs.cloudsecurityalliance.org/agentic/agentic-mcp-security-best-practices/" rel="noopener" target="_blank">Cloud Security Alliance</a></p>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="next-h">
+<div class="wrap two">
+<div>
+<p class="secno"><span>03</span> Your build</p>
+<h2 id="next-h" style="margin-top:14px">Your agent starts with the same homework.</h2>
+<p class="lead" style="margin-top:16px">Before we build, we study your market, your buyers, your tools and the rules of every channel you want to use. Then we pick the parts that fit and write it all down, with a fixed price.</p>
+<div class="btns" style="margin-top:24px"><a class="btn" href="index.html#design">Design your agent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="how-we-build.html">How we build</a></div>
+</div>
+<div class="panel ch screws">
+<h3>What every agent we build gets</h3>
+<ul class="ticks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Runs inside your Claude or ChatGPT over MCP, or on a schedule</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Memory, so it learns your accounts and remembers conversations</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Model fallbacks, so one provider's bad day isn't yours</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>A cost meter with caps and alerts</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Approval steps you control, and a log of every action</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Deployment into your cloud, and the keys handed to you</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec tight contact-wrap" id="contact" aria-labelledby="contact-h"><div class="wrap">
+<div class="contact ch screws" data-r>
+<div>
+<p class="eyebrow">Start a build</p>
+<h2 id="contact-h">Tell us the job. We'll come back with the research.</h2>
+<p class="lead">Email what you want the agent to do, the tools it should use and how you'll know it's working. We reply with questions first, then a written blueprint and a fixed quote. No sales sequence, no pressure.</p>
+</div>
+<div class="mail">
+<span class="k">Email the workshop</span>
+<span class="addr">agents@botwright.ai</span>
+<div class="btns"><button class="btn sm" type="button" data-copy="agents@botwright.ai" data-ok="Email address copied"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copy address</button><a class="btn ghost sm" href="mailto:agents@botwright.ai?subject=A%20new%20agent">Open your email app</a></div>
+<ul><li>The job the agent should do</li><li>The tools and accounts it should use</li><li>Claude, ChatGPT or both</li></ul>
+</div>
+</div>
+</div></section>
+
+</main>
+<footer class="ftr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Botwright home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="11" width="30" height="24" rx="7" fill="#0F2340" stroke="#8FD3FF" stroke-width="2"/><rect x="9" y="16" width="22" height="10" rx="5" fill="#030C1A"/><circle cx="15" cy="21" r="2.6" fill="#8FD3FF"/><circle cx="25" cy="21" r="2.6" fill="#8FD3FF"/><path d="M15 30.5h10" stroke="#5ED6A0" stroke-width="2" stroke-linecap="round"/><path d="M20 11V6" stroke="#8FD3FF" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="4.6" r="2.8" fill="#FF6B1A"/></svg><b>Botwright</b></a>
+<p>AI agents for Claude and ChatGPT. A brand of Growstack AI.</p>
+<div class="legal"><a href="terms.html">Terms and conditions</a><a href="privacy.html">Privacy policy</a></div>
+<p class="tm">© 2026 Growstack AI. Claude is a trademark of Anthropic, PBC. ChatGPT is a trademark of OpenAI. LinkedIn is a trademark of LinkedIn Corporation. Botwright is independent and is not affiliated with, sponsored by or endorsed by Anthropic, OpenAI or LinkedIn. Other names belong to their owners. This site sets no cookies and runs no analytics.</p>
+</div></footer>
+<script src="js/site.js?v=6f4a354d8f4c" defer></script>
+</body>
+</html>
