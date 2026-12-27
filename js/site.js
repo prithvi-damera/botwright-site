@@ -1,4 +1,4 @@
-/* Botwright — shared page behaviour */
+/* Botwright — shared page behavior */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
@@ -57,7 +57,7 @@
 
   /* scroll helpers: one rAF loop for every scroll-linked effect */
   var fx = [];
-  function onFx() { fx.forEach(function (f) { f(); }); }
+  function onFx() { var w = fx.map(function (f) { return f(); }); w.forEach(function (g) { if (g) g(); }); } /* all reads, then all writes */
   var ticking = false;
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onFx(); }); } }, { passive: true });
   addEventListener('resize', onFx);
@@ -86,8 +86,8 @@
     })(el);
     if (reduce) { words.forEach(function (w) { w.classList.add('on'); }); return; }
     fx.push(function () {
-      var p = prog(el, .88, .42), n = Math.round(p * words.length);
-      for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+      var n = Math.round(prog(el, .88, .42) * words.length);
+      return function () { for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n); };
     });
   });
 
@@ -98,7 +98,7 @@
     if (reduce) letters.forEach(function (l) { l.classList.add('on'); });
     else fx.push(function () {
       var r = fm.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height * .95))), n = Math.round(p * letters.length);
-      letters.forEach(function (l, i) { l.classList.toggle('on', i < n); });
+      return function () { letters.forEach(function (l, i) { l.classList.toggle('on', i < n); }); };
     });
   }
 
@@ -108,40 +108,76 @@
     if (reduce) { line.style.setProperty('--p', 1); sts.forEach(function (s) { s.classList.add('lit'); }); return; }
     fx.push(function () {
       var p = prog(line, .82, .5);
-      line.style.setProperty('--p', p.toFixed(3));
-      sts.forEach(function (s, i) { s.classList.toggle('lit', p >= i / Math.max(1, sts.length - 1) - .001 && p > 0); });
+      return function () {
+        line.style.setProperty('--p', p.toFixed(3));
+        sts.forEach(function (s, i) { s.classList.toggle('lit', p >= i / Math.max(1, sts.length - 1) - .001 && p > 0); });
+      };
     });
   });
 
   /* the giant price drifts a little as you scroll */
   d.querySelectorAll('.giant').forEach(function (g) {
     if (reduce) return;
-    fx.push(function () { var p = prog(g, 1, 0); g.style.transform = 'translateX(' + (3 - p * 6).toFixed(2) + '%)'; });
+    fx.push(function () { var p = prog(g, 1, 0); return function () { g.style.transform = 'translateX(' + (3 - p * 6).toFixed(2) + '%)'; }; });
   });
-  onFx();
+  requestAnimationFrame(onFx); /* after the first layout, not during it */
 
-  /* the example agent card: steps appear one by one, Approve finishes the job */
+  /* the example agent card: three example jobs, steps appear one by one, Approve finishes the job */
   var card = d.querySelector('.agent');
   if (card) {
-    var steps = card.querySelectorAll('[data-step]'), last = d.getElementById('ag-last'), ap = card.querySelector('[data-approve]');
+    var EX = [
+      { n: 'Sales agent', ask: 'Find heads of sales at Series A fintechs in London and draft an intro to each.',
+        s1: '43 people found', s1s: 'b2bdata.tech · names, roles, work emails', s2: '43 intros written in your voice', s2s: 'Coldemails · from your own mailbox',
+        w: 'Waiting for your approval', ws: 'Nothing sends until you say so', ok: 'Approved.', oks: 'Sends go out paced, from your own mailbox' },
+      { n: 'Support agent', ask: 'Answer this week\u2019s refund questions from our policy, and flag anything unusual.',
+        s1: '28 tickets read', s1s: 'Your help desk · last 7 days', s2: '24 replies drafted, 4 flagged for you', s2s: 'Your refund policy · each answer cites it',
+        w: 'Waiting for your approval', ws: 'Replies post after you check them', ok: 'Approved.', oks: '24 replies posted, 4 tickets left for your team' },
+      { n: 'Reporting agent', ask: 'Every Monday, send me last week\u2019s pipeline and ad spend, and tell me what changed.',
+        s1: 'Pipeline and ad spend pulled', s1s: 'Your CRM and ad accounts · read only', s2: 'Report written, 3 big changes found', s2s: 'Your spreadsheet · charts with sources',
+        w: 'Waiting for your approval', ws: 'It runs on schedule once you approve', ok: 'Approved.', oks: 'Scheduled for Mondays at 9:00, sent by email' }
+    ];
+    var q = function (sel) { return card.querySelector(sel); };
+    var steps = card.querySelectorAll('[data-step]'), last = d.getElementById('ag-last'), ap = q('[data-approve]'), log = q('.agent-log');
     var t = last && last.querySelector('[data-ag-t]'), sub = last && last.querySelector('[data-ag-s]'), caret = last && last.querySelector('.caret');
-    var T0 = t ? t.textContent : '', S0 = sub ? sub.textContent : '';
-    var timers = [];
+    var F = { n: q('[data-ag-name]'), ask: q('[data-ag-ask]'), s1: q('[data-ag-1]'), s1s: q('[data-ag-1s]'), s2: q('[data-ag-2]'), s2s: q('[data-ag-2s]') };
+    var dots = card.querySelectorAll('[data-ag-go]'), cur = 0, timers = [], auto = !reduce, seen = true, rot;
+    var fill = function () {
+      var e = EX[cur];
+      Object.keys(F).forEach(function (k) { if (F[k]) F[k].textContent = e[k]; });
+      dots.forEach(function (b, i) { b.setAttribute('aria-pressed', i === cur ? 'true' : 'false'); });
+    };
     var play = function () {
       timers.forEach(clearTimeout); timers = [];
+      var e = EX[cur];
       if (last) { last.classList.remove('ok'); last.classList.add('wait'); }
-      if (t) t.textContent = T0; if (sub) sub.textContent = S0; if (caret) caret.hidden = false;
+      if (t) t.textContent = e.w; if (sub) sub.textContent = e.ws; if (caret) caret.hidden = false;
       if (ap) { ap.disabled = false; ap.textContent = 'Approve'; }
       if (reduce) { steps.forEach(function (s) { s.classList.add('on'); }); return; }
       steps.forEach(function (s) { s.classList.remove('on'); });
       steps.forEach(function (s, i) { timers.push(setTimeout(function () { s.classList.add('on'); }, 900 + i * 750)); });
     };
-    window.bwAgentReplay = play;
-    play();
+    var show = function (i, anim) {
+      cur = (i + EX.length) % EX.length;
+      if (anim && log && log.animate && !reduce) {
+        log.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+        setTimeout(function () { fill(); play(); log.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' }); }, 220);
+      } else { fill(); play(); }
+    };
+    var stop = function () { auto = false; clearInterval(rot); };
+    var tick = function () { if (auto && seen && !d.hidden) show(cur + 1, true); };
+    if (auto) rot = setInterval(tick, 9000);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(card);
+    ['pointerdown', 'focusin'].forEach(function (ev) { card.addEventListener(ev, stop); });
+    dots.forEach(function (b) { b.addEventListener('click', function () { stop(); show(+b.getAttribute('data-ag-go'), true); }); });
+    window.bwAgentReplay = function () { stop(); play(); };
+    window.bwAgentShow = function (i) { stop(); show(i, false); };
+    show(0, false);
     if (ap) ap.addEventListener('click', function () {
+      stop();
+      timers.forEach(clearTimeout); timers = [];
       steps.forEach(function (s) { s.classList.add('on'); });
       if (last) { last.classList.remove('wait'); last.classList.add('ok'); }
-      if (t) t.textContent = 'Approved.'; if (sub) sub.textContent = 'Sends go out paced, from your own mailbox'; if (caret) caret.hidden = true;
+      if (t) t.textContent = EX[cur].ok; if (sub) sub.textContent = EX[cur].oks; if (caret) caret.hidden = true;
       ap.disabled = true; ap.textContent = 'Approved';
     });
   }

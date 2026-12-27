@@ -158,16 +158,19 @@
   /* configurator */
   var form = d.getElementById('cfg-form'), cbot = d.getElementById('cfg-bot');
   if (form && cbot) {
+    var MCP = 'MCP servers for your tools';
     var JOBS = {
       find: { l: 'Find buyers', p: 'eyes', f: 'b2bdata.tech' }, raise: { l: 'Raise a round', p: 'eyes', f: 'investorsdata.tech' },
       email: { l: 'Cold email', p: 'email', f: 'Coldemails' }, linkedin: { l: 'LinkedIn outreach', p: 'linkedin', f: 'OutreachLin' },
       calls: { l: 'Phone calls', p: 'voice', f: 'VoiceCab' }, social: { l: 'Social and ads', p: 'sockets', f: 'Pipey' },
-      research: { l: 'Research and content', p: 'tools', f: 'GTM Clutch' }, all: { l: 'Run every channel', p: 'autopilot', f: 'turgo' }
+      research: { l: 'Research and reports', p: 'tools', f: 'GTM Clutch' }, all: { l: 'Run all sales channels', p: 'autopilot', f: 'turgo' },
+      support: { l: 'Answer customers', p: 'tools', f: MCP }, ops: { l: 'Operations and admin', p: 'tools', f: MCP },
+      knowledge: { l: 'Team knowledge', p: 'tools', f: MCP }, custom: { l: 'Something else (we\u2019ll ask)', p: 'tools', f: MCP }
     };
     var ALWAYS = ['brain', 'router', 'memory', 'power', 'chassis', 'deploy'];
     var TXT = {
       brain: { claude: 'Claude', chatgpt: 'ChatGPT', both: 'Claude and ChatGPT' },
-      free: { every: 'I approve every message', first: 'I approve the first of each kind', auto: 'Runs on its own within limits I set' },
+      free: { every: 'I approve every action', first: 'I approve the first of each kind', auto: 'Runs on its own within limits I set' },
       runs: { chat: 'In Claude or ChatGPT when we ask', schedule: 'On a schedule, by itself', both: 'In the chat and on a schedule' },
       dep: { mine: 'Deploy to our cloud account', care: 'Botwright runs it for us (monthly care)', unsure: 'Not sure yet: advise us' }
     };
