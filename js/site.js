@@ -54,6 +54,98 @@
     cs.forEach(function (el) { co.observe(el); });
   }
 
+
+  /* scroll helpers: one rAF loop for every scroll-linked effect */
+  var fx = [];
+  function onFx() { fx.forEach(function (f) { f(); }); }
+  var ticking = false;
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onFx(); }); } }, { passive: true });
+  addEventListener('resize', onFx);
+  function prog(el, start, end) { /* 0 when el's top reaches start*vh, 1 when its bottom reaches end*vh */
+    var r = el.getBoundingClientRect(), vh = innerHeight;
+    var a = vh * start - r.top, b = (vh * start - vh * end) + r.height;
+    return Math.min(1, Math.max(0, a / b));
+  }
+
+  /* the statement: words turn ink as you read down */
+  d.querySelectorAll('[data-words]').forEach(function (el) {
+    var words = [];
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = d.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(d.createTextNode(t)); return; }
+            var w = d.createElement('span'); w.className = 'w'; w.textContent = t; frag.appendChild(w); words.push(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && !c.classList.contains('pill')) split(c);
+        else if (c.nodeType === 1) words.push(c);
+      });
+    })(el);
+    if (reduce) { words.forEach(function (w) { w.classList.add('on'); }); return; }
+    fx.push(function () {
+      var p = prog(el, .88, .42), n = Math.round(p * words.length);
+      for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+    });
+  });
+
+  /* footer wordmark fills letter by letter */
+  var fm = d.querySelector('.ftr-mega');
+  if (fm) {
+    var letters = fm.querySelectorAll('span');
+    if (reduce) letters.forEach(function (l) { l.classList.add('on'); });
+    else fx.push(function () {
+      var r = fm.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height * .95))), n = Math.round(p * letters.length);
+      letters.forEach(function (l, i) { l.classList.toggle('on', i < n); });
+    });
+  }
+
+  /* process line: the orange line follows you, steps light up */
+  d.querySelectorAll('.line-h').forEach(function (line) {
+    var sts = line.querySelectorAll('.st');
+    if (reduce) { line.style.setProperty('--p', 1); sts.forEach(function (s) { s.classList.add('lit'); }); return; }
+    fx.push(function () {
+      var p = prog(line, .82, .5);
+      line.style.setProperty('--p', p.toFixed(3));
+      sts.forEach(function (s, i) { s.classList.toggle('lit', p >= i / Math.max(1, sts.length - 1) - .001 && p > 0); });
+    });
+  });
+
+  /* the giant price drifts a little as you scroll */
+  d.querySelectorAll('.giant').forEach(function (g) {
+    if (reduce) return;
+    fx.push(function () { var p = prog(g, 1, 0); g.style.transform = 'translateX(' + (3 - p * 6).toFixed(2) + '%)'; });
+  });
+  onFx();
+
+  /* the example agent card: steps appear one by one, Approve finishes the job */
+  var card = d.querySelector('.agent');
+  if (card) {
+    var steps = card.querySelectorAll('[data-step]'), last = d.getElementById('ag-last'), ap = card.querySelector('[data-approve]');
+    var t = last && last.querySelector('[data-ag-t]'), sub = last && last.querySelector('[data-ag-s]'), caret = last && last.querySelector('.caret');
+    var T0 = t ? t.textContent : '', S0 = sub ? sub.textContent : '';
+    var timers = [];
+    var play = function () {
+      timers.forEach(clearTimeout); timers = [];
+      if (last) { last.classList.remove('ok'); last.classList.add('wait'); }
+      if (t) t.textContent = T0; if (sub) sub.textContent = S0; if (caret) caret.hidden = false;
+      if (ap) { ap.disabled = false; ap.textContent = 'Approve'; }
+      if (reduce) { steps.forEach(function (s) { s.classList.add('on'); }); return; }
+      steps.forEach(function (s) { s.classList.remove('on'); });
+      steps.forEach(function (s, i) { timers.push(setTimeout(function () { s.classList.add('on'); }, 900 + i * 750)); });
+    };
+    window.bwAgentReplay = play;
+    play();
+    if (ap) ap.addEventListener('click', function () {
+      steps.forEach(function (s) { s.classList.add('on'); });
+      if (last) { last.classList.remove('wait'); last.classList.add('ok'); }
+      if (t) t.textContent = 'Approved.'; if (sub) sub.textContent = 'Sends go out paced, from your own mailbox'; if (caret) caret.hidden = true;
+      ap.disabled = true; ap.textContent = 'Approved';
+    });
+  }
+
   /* toast */
   var toast;
   function say(msg) {

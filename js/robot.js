@@ -76,9 +76,17 @@
     }, 38);
   }
   function setBrain(v) {
-    $$('[data-brain-label]').forEach(function (t) { glitch(t, v); });
-    $$('[data-brain-name]').forEach(function (e) { e.textContent = v; });
+    var card = d.querySelector('.agent-in');
+    var swap = function () {
+      $$('[data-brain-label]').forEach(function (t) { glitch(t, v); });
+      $$('[data-brain-name]').forEach(function (e) { e.textContent = v; });
+      if (window.bwAgentReplay) window.bwAgentReplay();
+    };
     $$('.bot .part[data-part="eyes"], .bot .part[data-part="brain"]').forEach(snap);
+    if (card && canAnim) {
+      card.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg)', offset: .5 }, { transform: 'rotateY(0deg)' }], { duration: 900, easing: 'cubic-bezier(.65,0,.35,1)' });
+      setTimeout(swap, 450);
+    } else swap();
   }
   $$('[data-brain-ctl] input').forEach(function (inp) {
     inp.addEventListener('change', function () { if (inp.checked) setBrain(inp.value); });
@@ -87,13 +95,7 @@
   /* hero */
   var hero = d.getElementById('hero-bot');
   if (hero) {
-    var vb = hero.getAttribute('viewBox'), small = matchMedia('(max-width:700px)');
-    var fit = function () {
-      if (small.matches) { hero.setAttribute('viewBox', '118 62 524 636'); hero.classList.add('compact'); }
-      else { hero.setAttribute('viewBox', vb); hero.classList.remove('compact'); }
-    };
-    fit(); if (small.addEventListener) small.addEventListener('change', fit);
-    if ('IntersectionObserver' in window && canAnim) assemble(hero, { delay: 250 });
+    if ('IntersectionObserver' in window && canAnim) assemble(hero, { delay: 350 });
     else hero.classList.add('alive');
   }
 
@@ -240,7 +242,7 @@
       var wide = matchMedia('(min-width:1024px)');
       var onS = function () {
         if (wide.matches) {
-          var r = al.getBoundingClientRect(), hdr = 68, total = al.offsetHeight - (innerHeight - hdr);
+          var r = al.getBoundingClientRect(), hdr = 64, total = al.offsetHeight - (innerHeight - hdr);
           var p = Math.min(1, Math.max(0, (hdr - r.top) / total));
           if (track) track.style.setProperty('--p', p.toFixed(3));
           setStage(Math.min(6, Math.floor(p * 6) + 1));
