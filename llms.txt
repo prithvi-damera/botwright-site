@@ -1,14 +1,14 @@
-# Botwright
+# Deftwork
 
-> Botwright builds custom AI agents that work inside ChatGPT and Claude, for teams that know the job they want done but don't want to spend months learning how to build an agent. Botwright researches the job, builds the agent on MCP (the Model Context Protocol), connects it to the client's own tools, tests it on real data, deploys it into the client's accounts and hands it over. Builds start at $5,000 at a fixed price agreed after research, and go live in under 3 months, with deployment included. Botwright is a brand of Growstack AI. Contact: agents@botwright.ai.
+> Deftwork builds custom AI agents that work inside ChatGPT and Claude, for teams that know the job they want done but don't want to spend months learning how to build an agent. Deftwork researches the job, builds the agent on MCP (the Model Context Protocol), connects it to the client's own tools, tests it on real data, deploys it into the client's accounts and hands it over. Builds start at $5,000 at a fixed price agreed after research, and go live in under 3 months, with deployment included. Deftwork is a brand of Growstack AI. Contact: sales@growstack.ai.
 
-## What Botwright does
+## What Deftwork does
 - Builds AI agents for any repeatable job: sales, marketing, customer support, operations, finance, hiring and onboarding, leadership reporting and team knowledge.
 - Handles the hard parts of an agent for the client: MCP servers for each tool, secure OAuth sign-in, the client's knowledge and data, memory, approvals, spending caps, logs, reliability and fallbacks, testing, hosting, and the ChatGPT app or Claude connector set-up.
 - Agents run inside the client's ChatGPT or Claude over MCP, or on a schedule, in the client's own cloud and accounts. The client owns the custom code once paid.
 - Method: research (weeks 1-2), blueprint and fixed quote (end of week 2), build with weekly demos (weeks 3-8), testing (weeks 7-10), deployment (weeks 9-11), handover with code, runbook and training (by week 12).
-- Clients pay model, data and tool providers directly; Botwright does not mark those costs up.
-- Public listing in the ChatGPT or Claude app directories is decided by OpenAI or Anthropic; Botwright prepares submissions but cannot guarantee approval. Agents can be used privately in a client's workspace where the platform allows.
+- Clients pay model, data and tool providers directly; Deftwork does not mark those costs up.
+- Public listing in the ChatGPT or Claude app directories is decided by OpenAI or Anthropic; Deftwork prepares submissions but cannot guarantee approval. Agents can be used privately in a client's workspace where the platform allows.
 
 ## Live products the agents are built from
 - b2bdata.tech: B2B contact search in plain English; 451.7M+ professionals, 72.8M+ work emails, 48.5M+ phones; works in Claude over MCP.
@@ -29,14 +29,14 @@
 - [Agents we've built](https://botwright.onrender.com/agents.html): eleven live builds, what was hard, and six lessons with sources
 - [How we build](https://botwright.onrender.com/how-we-build.html): the six-stage method, deployment and safety
 - [Pricing](https://botwright.onrender.com/pricing.html): from $5,000, what is included, what changes the price
-- [Compare](https://botwright.onrender.com/compare.html): Botwright vs DIY agent builders, platform agents, AI SDR subscriptions, agencies and in-house builds
-- [About](https://botwright.onrender.com/about.html): why Botwright exists and the rules it builds by
+- [Compare](https://botwright.onrender.com/compare.html): Deftwork vs DIY agent builders, platform agents, AI SDR subscriptions, agencies and in-house builds
+- [About](https://botwright.onrender.com/about.html): why Deftwork exists and the rules it builds by
 - [Security](https://botwright.onrender.com/security.html): least access, OAuth sign-in, approvals, logs, spend caps, prompt-injection defenses and data handling
 - [Questions](https://botwright.onrender.com/faq.html): answers on ChatGPT, Claude, MCP, price, ownership, data and support
 - [Contact](https://botwright.onrender.com/contact.html): what to send and what happens next
 - [Terms and conditions](https://botwright.onrender.com/terms.html): governed by the laws of India; disputes go to arbitration seated in Hyderabad
 - [Refunds and cancellations](https://botwright.onrender.com/refunds.html): payment schedule, cancellations, refunds and digital delivery
-- [Acceptable use policy](https://botwright.onrender.com/acceptable-use.html): what Botwright won't build and what agents may not be used for
+- [Acceptable use policy](https://botwright.onrender.com/acceptable-use.html): what Deftwork won't build and what agents may not be used for
 - [Privacy policy](https://botwright.onrender.com/privacy.html): no cookies or tracking; rights under India's DPDP Act 2023
 
 Last updated: January 2027.
