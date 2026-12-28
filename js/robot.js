@@ -165,7 +165,7 @@
       calls: { l: 'Phone calls', p: 'voice', f: 'VoiceCab' }, social: { l: 'Social and ads', p: 'sockets', f: 'Pipey' },
       research: { l: 'Research and reports', p: 'tools', f: 'GTM Clutch' }, all: { l: 'Run all sales channels', p: 'autopilot', f: 'turgo' },
       support: { l: 'Answer customers', p: 'tools', f: MCP }, ops: { l: 'Operations and admin', p: 'tools', f: MCP },
-      knowledge: { l: 'Team knowledge', p: 'tools', f: MCP }, custom: { l: 'Something else (we\u2019ll ask)', p: 'tools', f: MCP }
+      knowledge: { l: 'Team knowledge', p: 'tools', f: MCP }, custom: { l: 'Something else (we\'ll ask)', p: 'tools', f: MCP }
     };
     var ALWAYS = ['brain', 'router', 'memory', 'power', 'chassis', 'deploy'];
     var TXT = {

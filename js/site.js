@@ -129,10 +129,10 @@
       { n: 'Sales agent', ask: 'Find heads of sales at Series A fintechs in London and draft an intro to each.',
         s1: '43 people found', s1s: 'b2bdata.tech · names, roles, work emails', s2: '43 intros written in your voice', s2s: 'Coldemails · from your own mailbox',
         w: 'Waiting for your approval', ws: 'Nothing sends until you say so', ok: 'Approved.', oks: 'Sends go out paced, from your own mailbox' },
-      { n: 'Support agent', ask: 'Answer this week\u2019s refund questions from our policy, and flag anything unusual.',
+      { n: 'Support agent', ask: 'Answer this week\'s refund questions from our policy, and flag anything unusual.',
         s1: '28 tickets read', s1s: 'Your help desk · last 7 days', s2: '24 replies drafted, 4 flagged for you', s2s: 'Your refund policy · each answer cites it',
         w: 'Waiting for your approval', ws: 'Replies post after you check them', ok: 'Approved.', oks: '24 replies posted, 4 tickets left for your team' },
-      { n: 'Reporting agent', ask: 'Every Monday, send me last week\u2019s pipeline and ad spend, and tell me what changed.',
+      { n: 'Reporting agent', ask: 'Every Monday, send me last week\'s pipeline and ad spend, and tell me what changed.',
         s1: 'Pipeline and ad spend pulled', s1s: 'Your CRM and ad accounts · read only', s2: 'Report written, 3 big changes found', s2s: 'Your spreadsheet · charts with sources',
         w: 'Waiting for your approval', ws: 'It runs on schedule once you approve', ok: 'Approved.', oks: 'Scheduled for Mondays at 9:00, sent by email' }
     ];
