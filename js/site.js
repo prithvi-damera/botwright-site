@@ -1,4 +1,4 @@
-/* Botwright — shared page behavior */
+/* Deftwork — shared page behavior */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;

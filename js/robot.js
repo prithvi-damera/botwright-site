@@ -1,4 +1,4 @@
-/* Botwright — the robot: assembly, brain switch, workshop, configurator, assembly line */
+/* Deftwork — the robot: assembly, brain switch, workshop, configurator, assembly line */
 (function () {
   'use strict';
   var d = document, NS = 'http://www.w3.org/2000/svg';
@@ -172,7 +172,7 @@
       brain: { claude: 'Claude', chatgpt: 'ChatGPT', both: 'Claude and ChatGPT' },
       free: { every: 'I approve every action', first: 'I approve the first of each kind', auto: 'Runs on its own within limits I set' },
       runs: { chat: 'In Claude or ChatGPT when we ask', schedule: 'On a schedule, by itself', both: 'In the chat and on a schedule' },
-      dep: { mine: 'Deploy to our cloud account', care: 'Botwright runs it for us (monthly care)', unsure: 'Not sure yet: advise us' }
+      dep: { mine: 'Deploy to our cloud account', care: 'Deftwork runs it for us (monthly care)', unsure: 'Not sure yet: advise us' }
     };
     var email = form.getAttribute('data-email');
     var first = true, prevOn = {};
@@ -197,7 +197,7 @@
       jobs.forEach(function (j) { if (froms.indexOf(JOBS[j].f) < 0) froms.push(JOBS[j].f); });
       var sig = [b, fr, ru, de].concat(jobs).join('|'), h = 0;
       for (var i = 0; i < sig.length; i++) h = (h * 31 + sig.charCodeAt(i)) >>> 0;
-      var id = 'BW-' + (h % 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      var id = 'DW-' + (h % 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
       var rows = {
         id: id, brain: label,
         jobs: jobs.length ? jobs.map(function (j) { return JOBS[j].l; }).join(', ') : 'Pick at least one job',
